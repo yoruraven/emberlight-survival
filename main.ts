@@ -1,12 +1,18 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Emberlight — a 2D survival game for best-survival-game-20261130-2200 (Node 22,
+// standard library only). The game is this directory's game/ folder, plain static files
+// a desktop browser loads offline (game/index.html and its ES modules, no library and
+// no network request), and the program hands it in. It copies game/ and screenshots/
+// from beside this file to /output and writes /output/dossier.json, the summary the
+// judge reads, with the vendored make.fun library.
+//
+// The game itself: you are the keeper of a fading light in the Hollow. By day you
+// gather wood, stone, berries and fiber from the field; at night wisps drift in and
+// drain your health on touch, so you spend the day's haul on campfires, palisades and
+// snares, swing your lantern to knock wisps back, and work toward the Beacon —
+// 10 wood, 8 stone, 3 embers — which, lit before the dawn of day 6, calls the rescue
+// and wins the game. Survive five nights, keep the light alive, raise the Beacon.
+// Put your 3 or 4 PNG or JPEG screenshots in screenshots/ (the first by name is the
+// cover) and run it.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -19,8 +25,18 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+/** What this entry hands in: the game's identity, used in the packaging log below. */
+const EMBERLIGHT = {
+  name: 'Emberlight',
+  tagline: 'gather by day, survive the wisps by night, raise the Beacon',
+  competition: 'best-survival-game-20261130-2200',
+  rescueDay: 6,
+} as const;
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+console.log(`${EMBERLIGHT.name}: ${EMBERLIGHT.tagline} — packaging game/ + screenshots/ for ${EMBERLIGHT.competition} (rescue at dawn of day ${EMBERLIGHT.rescueDay}).`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
